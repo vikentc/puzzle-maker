@@ -116,7 +116,7 @@ function populatePuzzleDropdown(): void {
     const rec = solves[`${i}:${state.difficulty}`];
     opt.textContent = rec
       ? `✓ #${i} (${formatDuration(rec.bestTimeMs)})`
-      : `Solution #${i}`;
+      : `Challenge #${i}`;
     frag.appendChild(opt);
   }
 
@@ -130,12 +130,12 @@ function updateDropdownSingleOption(solutionId: number): void {
   const rec = getSolveRecord(solutionId, state.difficulty);
   opt.textContent = rec
     ? `✓ #${solutionId} (${formatDuration(rec.bestTimeMs)})`
-    : `Solution #${solutionId}`;
+    : `Challenge #${solutionId}`;
 }
 
 function updateMetaUI(): void {
   const cfg = DIFFICULTY_CONFIG[state.difficulty];
-  elPuzzleTitle.textContent = `Solution #${state.solutionId}`;
+  elPuzzleTitle.textContent = `Challenge #${state.solutionId}`;
   elDifficultyTag.textContent = `${cfg.label} · ${cfg.hintCount} pcs`;
 
   // Sync inputs
@@ -289,7 +289,7 @@ function renderHistoryModal(): void {
         data-jump-diff="${rec.difficulty}"
       >
         <span class="history-row-left">
-          <span class="history-puzzle-id">Solution #${rec.solutionId}</span>
+          <span class="history-puzzle-id">Challenge #${rec.solutionId}</span>
           <span class="history-diff-badge">${rec.difficulty}</span>
         </span>
         <span class="history-row-right">
@@ -398,7 +398,7 @@ elBtnTimerFinish.addEventListener('click', () => {
 
   // Populate and open native celebration modal
   const cfg = DIFFICULTY_CONFIG[state.difficulty];
-  elCelebrateMeta.textContent = `Solution #${state.solutionId} · ${cfg.label} (${cfg.hintCount} starting pcs)`;
+  elCelebrateMeta.textContent = `Challenge #${state.solutionId} · ${cfg.label} (${cfg.hintCount} starting pcs)`;
   elCelebrateTime.textContent = formatDuration(finalMs);
   elCelebrateBest.textContent = formatDuration(record.bestTimeMs);
   elCelebratePbBadge.hidden = !isNewBest;
@@ -436,7 +436,7 @@ elBtnToggleSolution.addEventListener('click', () => {
     return;
   }
 
-  elConfirmRevealPuzzle.textContent = `Solution #${state.solutionId}`;
+  elConfirmRevealPuzzle.textContent = `Challenge #${state.solutionId}`;
   dialogConfirmReveal.showModal();
 });
 
